@@ -12,7 +12,15 @@ setopt AUTO_CD INTERACTIVE_COMMENTS
 if [[ -n "$HOMEBREW_PREFIX" ]]; then
   fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 fi
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+# On a second account, Homebrew's completions belong to the account that
+# installed it, and compinit would ask about them in every new shell. -u
+# loads them without asking.
+if [[ -n "$HOMEBREW_PREFIX" && ! -O "$HOMEBREW_PREFIX" ]]; then
+  compinit -u
+else
+  compinit
+fi
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' menu select
 
