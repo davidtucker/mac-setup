@@ -13,7 +13,11 @@ step_packages() {
 
   info "This is the long one: Office, Adobe Creative Cloud and Xcode are big downloads."
   info "App Store apps (Xcode, DaVinci Resolve) need you signed in to the App Store."
-  if ! brew bundle install --file "$brewfile"; then
+  local installed=0
+  brew bundle install --file "$brewfile" && installed=1
+  # If Homebrew is shared between accounts, share what was just installed.
+  "$ROOT/scripts/share-homebrew.sh"
+  if [ "$installed" != 1 ]; then
     die "Some packages didn't install (see above). If they're App Store apps, sign in to the App Store, then run: ./setup.sh packages"
   fi
   ok "Everything in the Brewfile is installed"

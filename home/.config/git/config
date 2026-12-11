@@ -66,3 +66,10 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+
+# Homebrew and its taps are git repos that may belong to another account on
+# this Mac (scripts/share-homebrew.sh). Without this, git refuses them as
+# "dubious ownership" and brew update fails.
+[safe]
+	directory = /opt/homebrew
+	directory = /opt/homebrew/Library/Taps/*

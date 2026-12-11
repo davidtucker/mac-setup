@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: ShellCheck
-        run: shellcheck --external-sources bootstrap.sh setup.sh scripts/lib.sh scripts/steps/*.sh .github/scripts/*.sh
+        run: shellcheck --external-sources bootstrap.sh setup.sh scripts/*.sh scripts/steps/*.sh .github/scripts/*.sh
       - name: Check zsh config syntax
         run: |
           sudo apt-get install -y -qq zsh >/dev/null

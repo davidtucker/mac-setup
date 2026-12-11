@@ -39,6 +39,23 @@ if (( $+commands[eza] )); then
 fi
 alias mac-setup='cd ~/Developer/mac-setup'
 
+# ── Homebrew shared between accounts ─────────────────────────────────────────
+# After a brew command that changes something, give what it added to the admin
+# group, so other accounts on this Mac can upgrade and remove it too. Does
+# nothing until scripts/share-homebrew.sh --all has run once.
+_share_homebrew="${${(%):-%x}:A:h:h}/scripts/share-homebrew.sh"
+if [[ -n "$HOMEBREW_PREFIX" && -x "$_share_homebrew" ]]; then
+  brew() {
+    command brew "$@"
+    local rc=$?
+    case "$1" in
+      install|reinstall|upgrade|uninstall|remove|rm|update|bundle|tap|untap|link|unlink|cleanup|autoremove|migrate|postinstall)
+        "$_share_homebrew" ;;
+    esac
+    return $rc
+  }
+fi
+
 # ── This machine only ────────────────────────────────────────────────────────
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 

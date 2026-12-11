@@ -111,6 +111,30 @@ macOS and these apps don't allow the rest to be scripted:
   `mise.toml`. Builds inside Android Studio use its own bundled Java.
 - **Change your answers:** edit `~/.config/mac-setup/answers.sh`.
 
+## A second account on this Mac
+
+Homebrew, and the apps its casks install, belong to the account that ran
+setup; other accounts can use them but not upgrade or remove them. To set up
+another account:
+
+1. Log in to it, clone this repo to `~/Developer/mac-setup`, and run
+   `./setup.sh dotfiles languages`. Add `macos` for the Finder, Dock and other
+   settings that are kept per account. Homebrew keeps tap trust per account
+   too, so also run `brew trust --cask davidtucker/tap/envhaul`, the one entry
+   the Brewfile trusts.
+2. Once, from either account, run `scripts/share-homebrew.sh --all` in
+   Ghostty. It puts everything Homebrew installed in the admin group with
+   group write, so every admin account can install, upgrade and remove, and
+   apps like Android Studio can update themselves from either one. It asks for
+   your password. macOS protects app bundles even from `sudo`, so first give
+   Ghostty App Management permission (System Settings > Privacy & Security >
+   App Management) and reopen it; Homebrew needs that to upgrade apps anyway.
+
+After that, the `brew` command in your shell and `./setup.sh packages` share
+whatever they add. If something else leaves files only one account can change
+(an app updating itself, `brew` run from another script), run
+`scripts/share-homebrew.sh --all` again.
+
 ## Repository layout
 
 ```
@@ -119,6 +143,7 @@ setup.sh                runs the steps
 Brewfile                apps and tools
 scripts/lib.sh          helpers shared by the steps
 scripts/steps/          one file per step
+scripts/share-homebrew.sh  lets every admin account manage Homebrew
 home/                   config files linked into ~
 .github/                CI that checks the scripts and the Brewfile
 ```
